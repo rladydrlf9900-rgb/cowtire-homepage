@@ -628,6 +628,24 @@ html,body{height:100%;overflow:hidden}
   .mbtn{border:0;border-radius:10px;padding:8px 9px;font-weight:800;font-size:13px;cursor:pointer;background:#eef3f6;color:#1b2432;white-space:nowrap}
   .mbtn.danger{background:#ff5a36;color:#fff}
 </style>
+<style>
+/* 맨 아래 인사말: 작게, 첫 줄만 굵게, 왼쪽 정렬 */
+.bfoot p{font-size:14px;line-height:1.85;letter-spacing:-.2px;margin-top:18px;white-space:normal!important}
+.bfoot p .l1{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+@media (max-width:600px){.bfoot p{font-size:13.5px}.bfoot p .l1{font-size:14.5px}}
+.bf-bottom{font-size:13px!important;align-items:flex-end}
+.bf-bottom span,.bf-bottom b{line-height:1.5}.bf-bottom b{text-align:right}
+/* PC 는 화면이 넓으니 인사말을 큼지막하게 */
+@media (min-width:1001px){
+  .bfoot p{font-size:18px;line-height:1.85;margin-top:22px}
+  .bfoot p .l1{font-size:22px;margin-bottom:8px}
+  .bf-bottom{font-size:15px!important}
+}
+/* 매장 위치 지도 제목: 진하게 + 형광펜 포인트 */
+.kmap-head b,.bstores .kmap-head b{display:inline-block;font-weight:900;color:#0e1a2b;font-size:23px;letter-spacing:-.3px;padding:0 4px;background:linear-gradient(transparent 58%,rgba(79,195,232,.5) 58%)}
+@media (max-width:600px){.kmap-head b,.bstores .kmap-head b{font-size:19px;margin-right:0}}
+@media (min-width:1001px){.kmap-head b{font-size:26px}}
+</style>
 </head>
 <body>
 
@@ -837,13 +855,12 @@ html,body{height:100%;overflow:hidden}
       <div class="bf-top">
         <div>
           <div class="bf-line">
-    <span class="bf-word">카우 <span>타이어</span> <i>SINCE 2021</i></span>
             <div class="admin-foot"><button class="btn-add" id="btnAddStore" type="button">+ 매장 추가하기 (관리자)</button></div>
           </div>
-          <p>믿고 맡기는 타이어전문점 카우타이어 교체부터 4대 안전무상점검 까지 함께합니다<br>카우타이어 고객님의 안전운행을 100만번 기원합니다</p>
+          <p><span class="l1">믿고 맡기는 타이어전문점 카우타이어</span>교체부터 4대 안전무상점검 까지 함께합니다<br>카우타이어 고객님의 안전운행을<br>100만번 기원합니다</p>
         </div>
       </div>
-      <div class="bf-bottom"><span>© 2026 카우타이어. All rights reserved.</span><b>SINCE 2021</b></div>
+      <div class="bf-bottom"><span>2026 카우타이어<br>All rights reserved</span><b>SINCE<br>2021</b></div>
     </div>
   </div>
 </section>
@@ -1142,7 +1159,7 @@ html,body{height:100%;overflow:hidden}
       }
     });
     var cnt=document.getElementById('kmapCount');
-    if(cnt) cnt.textContent='매장 '+stores.length+'곳 · 24시 긴급실 '+k24+'곳';
+    if(cnt) cnt.textContent='';
   }};
 })();
 </script>
