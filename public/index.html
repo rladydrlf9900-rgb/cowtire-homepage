@@ -516,7 +516,7 @@ html,body{height:100%;overflow:hidden}
   .store-photo{width:100%;height:190px;object-fit:cover;display:block}
   .btn-add{margin-top:28px;padding:14px 26px;border-radius:999px;border:0;background:#1f7fb0;color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(31,127,176,.25)}
   .btn-add:hover{background:#17679a}
-  .store[hidden]{display:none}
+  .store[hidden],.bstores .store[hidden]{display:none}
   .store-err{grid-column:1/-1;margin:0;padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);text-align:center;font-size:18px;font-weight:700;color:#5b6f80}
   .admin-foot{margin:0}
   .bf-line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
@@ -1229,6 +1229,8 @@ html,body{height:100%;overflow:hidden}
     }, {enableHighAccuracy:false, timeout:10000, maximumAge:300000});
   }
   document.querySelectorAll("[data-near]").forEach(function(el){ el.addEventListener("click", findNear); });
+  if(/[?&]near=1(&|$)/.test(location.search)) findNear();
+  if(/[?&]h24=1(&|$)/.test(location.search)) document.addEventListener('DOMContentLoaded', function(){ var b=document.querySelector('#bottom [data-filter="24h"]'); if(b) b.click(); });   /* 매장 화면·네이버 광고에서 들어오면 바로 위치를 묻고 가까운 순 · 24시간 매장만 */
 
   function render(st){
     var a=document.createElement("article"); a.className="store"; a.dataset.map=storeMapUrl(st); makeLink(a);
