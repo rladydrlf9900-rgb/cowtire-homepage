@@ -21,6 +21,11 @@
 /* 최근 작업 — 날짜 · 9장(휴대폰은 두 장씩이라 8장) · 누르지 않는 칸도 마우스를 올리면 표시 (2026-12-29 사장님) */
 .wk time{display:block;font-size:14.5px;font-weight:700;margin-top:7px}.wk time+b{margin-top:3px}@media(min-width:900px){.wk time{font-size:17px;margin-top:11px}}@media(max-width:899px){.wk a:nth-child(9){display:none}}
 .pr div,.hr{transition:transform .13s,box-shadow .13s,background .13s;cursor:default}.hr{border-radius:14px;padding:4px 12px;margin-right:-12px}@media(hover:hover){.pr div:hover{transform:translateY(-3px);background:#ffe58a;box-shadow:inset 0 0 0 3px #17202b,0 12px 24px rgba(20,30,40,.22)}.hr:hover{transform:translateY(-2px);background:#fff0bf;box-shadow:inset 0 0 0 2.5px #c8330f}}
+/* 네이버클립 — 최근 작업 아래 · 클립이 있는 매장만 보임 · 누르면 우리 화면 위에서 재생 (2026-12-29 사장님 확정 시안 store_clip_sian.html) */
+.cl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.cl a{display:block}.cl .v{position:relative;display:block;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#17202b}.cl img{width:100%;height:100%;object-fit:cover;display:block}.cl i{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:#ffcb05;box-shadow:0 4px 14px rgba(0,0,0,.35)}.cl i:after{content:"";position:absolute;left:26px;top:20px;border:13px solid transparent;border-left:20px solid #17202b;border-right:0}.cl strong{position:absolute;left:16px;right:12px;top:16px;color:#fff;font-size:24px;font-weight:800;line-height:1.3;white-space:pre-line}.cl time{display:block;font-size:17px;font-weight:700;margin-top:11px}
+@media(hover:hover){.cl a:hover .v{box-shadow:0 0 0 4px #17202b,0 14px 28px rgba(20,30,40,.3)}}
+@media(max-width:899px){.cl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:0 -20px;padding:4px 20px 8px;scrollbar-width:none}.cl a{flex:0 0 44%;scroll-snap-align:start}.cl strong{font-size:18px;left:12px;top:12px}.cl i{width:52px;height:52px;margin:-26px}.cl i:after{left:20px;top:14px;border-width:12px;border-left-width:18px}.cl time{font-size:14.5px;margin-top:7px}}
+#vw{position:fixed;inset:0;z-index:99;background:rgba(10,14,20,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#vw[hidden]{display:none}#vw iframe{border:0;height:min(699px,80vh);aspect-ratio:393/699;max-width:94vw;border-radius:18px;background:#000}#vw a{color:#fff;font-weight:800;font-size:16px;padding:10px 18px;border-radius:30px;box-shadow:inset 0 0 0 1.5px #fff}#vw button{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#17202b;font-size:24px;font-weight:800;cursor:pointer}
 /* 낮은 화면 — 인사말까지 첫 화면에 */
 @media(min-width:1200px) and (max-height:740px){.r{padding:13px 28px}.r b{font-size:52px}.gv{margin-top:7px;padding:7px 19px}}
 @media(max-width:899px) and (max-height:700px){.ph{min-height:118px}.ph .fr{width:78px}.b a{height:48px}.np{height:62px!important}.n{padding-top:12px}.r{margin-top:11px;padding:13px 18px}.r b{font-size:46px}.q{padding-top:8px}.wi{padding:7px 0 9px}}
@@ -34,7 +39,9 @@
 <div class="wi">고객님의 안전운행을 100만번 기원합니다</div></div>
 <div class="sec s1" hidden><div class="in"><h2>손님들이 이렇게 말해요</h2><div class="bars"></div></div></div>
 <div class="sec s2" hidden><div class="in"><h2>안양중앙점 최근 작업</h2><div class="wk"></div><a class="bl" target="_blank" rel="noopener">블로그 전체 보기</a></div></div>
+<div class="sec s3" hidden><div class="in"><h2>안양중앙점 네이버클립</h2><div class="cl"></div></div></div>
 <div class="pr" id="cp"><div id="pk"><b>펑크, 공기압</b><span>무상점검</span></div><div><b>10만원</b><span>할인쿠폰</span></div><div><b>당일교체</b><span>오시면 바로 작업</span></div><div><b>4대 안전무상점검</b><span>무료로 점검</span></div></div>
+<div id="vw" hidden><button type="button" aria-label="닫기">✕</button></div>
 <script>
 /* tools/store.js 가 만든 파일 — 직접 고치지 말 것 */
 (function(){var N="안양중앙점";var KEY="?key=AIzaSyBEmltHDcMS4rbdB8qVR9Z4EtA2e-Yvnzo",DB="https://firestore.googleapis.com/v1/projects/even-affinity-499303-d8/databases/(default)/documents/",q=function(s){return document.querySelector(s)},num=function(n){return Number(n).toLocaleString("ko-KR")},el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
@@ -49,9 +56,15 @@ document.addEventListener("touchstart",function(){},{passive:true});
 adHit(N);q(".np").href=plc("1636037390");
 /* 영업시간·주소·전화 = 홈페이지 「매장 관리」에 적힌 그대로 */
 shop(N).then(function(f){if(!f)return;if(f.addr)q(".ad").textContent=f.addr.replace(/ (\S+)$/,"\u00a0$1");if(/^[0-9-]{8,}$/.test(f.tel||"")){q("[data-h=call]").href="tel:"+f.tel;q(".tl").textContent=f.tel.replace(/-/g," - ")}var h=f.h24===true?"24시간 영업":String(f.hours||"").replace(/\s*~\s*/,"~").replace(/\s*\((?:매주\s*)?(.+)\)$/," · $1");if(h){q(".hr").textContent=h;q(".hr").classList.toggle("lg",h.length>14);q(".l24").textContent=f.h24===true?"긴급실":"매장"}}).catch(function(){});
+/* 네이버클립 — 매장이 포스에서 「클립에 올렸어요」를 누른 것. 영상 번호를 알면 여기서 재생, 모르면 네이버로 */
+function clips(L){if(!L.length)return;var V=q("#vw");function shut(){V.hidden=true;[].slice.call(V.querySelectorAll("iframe,a")).forEach(function(e){e.remove()});document.body.style.overflow=""}
+L.forEach(function(x){var a=el("a"),v=el("span","v"),y=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x.d||"");a.href=x.u;a.target="_blank";a.rel="noopener";if(/^https:\/\/firebasestorage\.googleapis\.com\//.test(x.i||"")){var m=el("img");m.alt=x.t||"";m.loading="lazy";m.onerror=function(){m.remove();v.appendChild(el("strong","",x.t))};m.src=x.i;v.appendChild(m)}else v.appendChild(el("strong","",x.t));v.appendChild(el("i"));a.appendChild(v);if(y)a.appendChild(el("time","",y[1]+"년 "+(+y[2])+"월 "+(+y[3])+"일"));
+if(/^[A-Za-z0-9_-]{4,128}$/.test(x.m||""))a.addEventListener("click",function(e){e.preventDefault();shut();var f=el("iframe"),b=el("a","","네이버에서 보기");f.src="https://clip-viewer.naver.com/oembed/?seedMediaId="+x.m+"&mediaType=SHORT_FORM&serviceType=CLIP";f.allow="autoplay; clipboard-write; web-share";f.allowFullscreen=true;f.title="네이버클립";b.href=x.u;b.target="_blank";b.rel="noopener";V.appendChild(f);V.appendChild(b);V.hidden=false;document.body.style.overflow="hidden"});
+q(".cl").appendChild(a)});V.addEventListener("click",function(e){if(e.target===V||e.target.tagName==="BUTTON")shut()});addEventListener("keydown",function(e){if(e.key==="Escape")shut()});q(".s3").hidden=false}
 /* 후기·최근 작업 = 서버가 날마다 적는 자료 */
 feed(N).then(function(d){var n=d.n||0;if(n>0){q(".al").textContent=num(Math.max(d.all||0,n));q(".me").textContent=num(n);q(".nn").textContent=num(n);if(/^\d+$/.test(d.sid||""))q(".np").href=plc(d.sid);if(bars(q(".bars"),d))q(".s1").hidden=false}
 var L=(d.b||[]).filter(function(x){return /^https:\/\/blog\.naver\.com\//.test(x.u)&&/^https:/.test(x.i)}).slice(0,9);if(L.length<9)L=L.slice(0,6);if(L.length<6&&L.length%2)L.pop();if(L.length>=2){L.forEach(function(x){var a=el("a"),m=el("img");a.href=x.u;a.target="_blank";a.rel="noopener";m.alt="";m.loading="lazy";m.referrerPolicy="no-referrer";m.onerror=function(){a.remove()};m.src=x.i;a.appendChild(m);var y=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x.d||"");if(y)a.appendChild(el("time","",y[1]+"년 "+(+y[2])+"월 "+(+y[3])+"일"));a.appendChild(el("b","",x.t));q(".wk").appendChild(a)});q(".bl").href="https://blog.naver.com/"+encodeURIComponent(d.bid);q(".s2").hidden=false}
+clips((d.c||[]).filter(function(x){return /^https:\/\/([a-z-]+\.)*naver\.(com|me)\//.test(x.u)}).slice(0,4));
 if(/^#(cp|pk)$/.test(location.hash))q("#cp").scrollIntoView()}).catch(function(){});
 })();
 </script></body></html>
